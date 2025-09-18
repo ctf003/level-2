@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>CTF: Signal in the Noise</title>
+    <meta name="description" content="Hacker-themed CTF challenge. Find what's hidden in the URL.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="crt"></div>
+    <main class="container">
+        <header class="header">
+            <div class="brand">CTF// <span>Signal.In.The.Noise</span></div>
+            <button id="copyUrlBtn" class="btn ghost" aria-label="Copy challenge URL">Copy Challenge URL</button>
+        </header>
+
+        <section class="hero">
+            <h1 class="type">incoming transmission...</h1>
+            <p class="subtitle">Unauthorized data transmission detected. Investigate source. Extract intelligence.</p>
+            <div class="status" id="status">Scanning for signals...</div>
+        </section>
+
+        <section class="terminal">
+            <div class="term-header">
+                <span class="dot red"></span>
+                <span class="dot yellow"></span>
+                <span class="dot green"></span>
+                <span class="title">/var/challenge/terminal</span>
+            </div>
+            <div class="term-body">
+                <pre id="log" aria-live="polite"></pre>
+                <div class="command-line">
+                    <span class="prompt">root@ctf:~$</span>
+                    <input type="text" id="commandInput" placeholder="Type 'help' for available commands" autocomplete="off">
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div>System Note: All data streams are monitored. Unauthorized access will be logged.</div>
+        </footer>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
+
+

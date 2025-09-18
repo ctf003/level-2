@@ -1,0 +1,151 @@
+/* Base reset */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+    margin: 0;
+    background: radial-gradient(1200px 800px at 70% -10%, rgba(0,255,170,0.08), transparent),
+                radial-gradient(800px 600px at 10% 120%, rgba(0,180,255,0.08), transparent),
+                #0a0f0d;
+    color: #d2f8e5;
+    font-family: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    line-height: 1.5;
+}
+
+.container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 24px;
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.brand { color: #86ffcb; letter-spacing: 0.5px; }
+.brand span { color: #2bf4b6; }
+
+.btn {
+    border: 1px solid #1f3b35;
+    background: rgba(17, 38, 34, 0.6);
+    color: #b3f5dd;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.15s ease-in-out;
+}
+.btn:hover { border-color: #2bf4b6; color: #e6fff7; box-shadow: 0 0 0 3px rgba(43,244,182,0.1) inset; }
+.btn.ghost { background: transparent; }
+
+.hero { margin: 16px 0 22px; }
+.hero .type { margin: 0 0 8px; font-weight: 600; color: #eafff6; }
+.subtitle { margin: 0 0 8px; color: #8beac7; opacity: 0.9; }
+
+.status { color: #b9ffe6; opacity: 0.85; font-size: 14px; }
+
+.terminal {
+    border: 1px solid #16342d;
+    border-radius: 10px;
+    background: rgba(10, 20, 18, 0.6);
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+}
+.term-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border-bottom: 1px solid #16342d;
+    background: linear-gradient(0deg, rgba(8,18,16,0.7), rgba(8,18,16,0.85));
+}
+.term-header .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.dot.red { background: #ff5f56; }
+.dot.yellow { background: #ffbd2e; }
+.dot.green { background: #27c93f; }
+.term-header .title { color: #a7f5d6; font-size: 13px; opacity: 0.9; }
+
+.term-body {
+    margin: 0;
+    padding: 16px;
+    min-height: 280px;
+    max-height: 420px;
+    overflow: auto;
+    color: #c7ffe9;
+    display: flex;
+    flex-direction: column;
+}
+
+.term-body pre {
+    margin: 0;
+    flex: 1;
+    overflow-y: auto;
+}
+
+.command-line {
+    display: flex;
+    align-items: center;
+    margin-top: 8px;
+    padding: 4px 0;
+    border-top: 1px solid #16342d;
+}
+
+.prompt {
+    color: #86ffcb;
+    margin-right: 8px;
+    font-weight: 600;
+}
+
+#commandInput {
+    background: transparent;
+    border: none;
+    color: #c7ffe9;
+    font-family: 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+    font-size: 14px;
+    outline: none;
+    flex: 1;
+    caret-color: #86ffcb;
+}
+
+#commandInput::placeholder {
+    color: #8dcfb9;
+    opacity: 0.6;
+}
+.term-body .muted { color: #8dcfb9; opacity: 0.85; }
+.term-body .info { color: #8deaff; }
+.term-body .ok { color: #86ffcb; }
+.term-body .warn { color: #ffe08a; }
+.term-body .err { color: #ff9aa2; }
+
+.footer { margin-top: 18px; color: #8beac7; opacity: 0.85; font-size: 13px; }
+
+/* CRT scanline + glow */
+.crt::before {
+    content: "";
+    position: fixed;
+    left: 0; right: 0; top: 0; bottom: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(255,255,255,0.05),
+        rgba(255,255,255,0.05) 1px,
+        rgba(0,0,0,0.06) 2px,
+        rgba(0,0,0,0.06) 3px
+    );
+    mix-blend-mode: overlay;
+}
+.crt::after {
+    content: "";
+    position: fixed;
+    left: -10%; right: -10%; top: -10%; bottom: -10%;
+    pointer-events: none;
+    background: radial-gradient(ellipse at center, rgba(43,244,182,0.06) 0%, rgba(0,0,0,0.2) 70%);
+}
+
+@media (max-width: 600px) {
+    .container { padding: 16px; }
+    .term-body { min-height: 220px; max-height: 340px; }
+}
+
+
